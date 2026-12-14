@@ -35,6 +35,8 @@ if $compile; then
   if $compile_step_2; then
     make JI_P_Ger
     make JI_4x4Kernel
+    make JI_12x4Kernel
+    make JI_8x6Kernel
   fi
 fi
 
@@ -51,6 +53,7 @@ if $plot; then
   if $plot_step_2; then
     python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
     python3 benchmark/plot_gemm.py results/JPI.txt results/JI_P_Ger.txt results/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel --peak 51.2 -o results/step-2/kernel.png
+    python3 benchmark/plot_gemm.py results/JI_4x4Kernel.txt results/JI_12x4Kernel.txt results/JI_8x6Kernel.txt --labels "4x4" "12x4" "8x6" --peak 51.2 -o results/step-2/kernels.png
   fi
 fi
 
@@ -67,5 +70,6 @@ if $move; then
   if $move_step_2; then
     cp results/step-2/ger.png ~/writeups/post-3/static/
     cp results/step-2/kernel.png ~/writeups/post-3/static/
+    cp results/step-2/kernels.png ~/writeups/post-3/static/
   fi
 fi

@@ -152,8 +152,40 @@ JI_4x4Kernel: build/JI_4x4Kernel.x
 
 # ---------------------
 
+step-2/Gemm_JI_12x4Kernel.o: step-2/Gemm_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=12' -D'NR=4' -o step-2/Gemm_JI_12x4Kernel.o -c step-2/Gemm_JI_MRxNRKernel.c
+
+OBJS_JI_12x4Kernel := $(DRIVER) step-2/Gemm_JI_12x4Kernel.o step-2/Gemm_12x4Kernel.o
+
+build/JI_12x4Kernel.x: $(OBJS_JI_12x4Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JI_12x4Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/JI_12x4Kernel.x $(LDFLAGS)
+
+JI_12x4Kernel: build/JI_12x4Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/JI_12x4Kernel.x > results/JI_12x4Kernel.txt
+	tail results/JI_12x4Kernel.txt
+
+# ---------------------
+
+step-2/Gemm_JI_8x6Kernel.o: step-2/Gemm_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-2/Gemm_JI_8x6Kernel.o -c step-2/Gemm_JI_MRxNRKernel.c
+
+OBJS_JI_8x6Kernel := $(DRIVER) step-2/Gemm_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/JI_8x6Kernel.x: $(OBJS_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/JI_8x6Kernel.x $(LDFLAGS)
+
+JI_8x6Kernel: build/JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/JI_8x6Kernel.x > results/JI_8x6Kernel.txt
+	tail results/JI_8x6Kernel.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
 
-.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger JI_4x4Kernel clean
+.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger JI_4x4Kernel JI_12x4Kernel JI_8x6Kernel clean

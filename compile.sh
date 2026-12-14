@@ -4,41 +4,65 @@ compile=true
 plot=true
 move=true
 
+compile_step_0=true
+compile_step_1=true
+compile_step_2=true
+
+plot_step_0=true
+plot_step_1=true
+plot_step_2=true
+
+move_step_0=true
+move_step_1=true
+move_step_2=true
+
 if $compile; then
   # compile source files for step-0
-  make sum_JI
-  make sum_IJ
-
+  if $compile_step_0; then
+    make sum_JI
+    make sum_IJ
+  fi
   # compile source files for step-1
-  make IJP
-  make IPJ
-  make JIP
-  make JPI
-  make PIJ
-  make PJI
-
+  if $compile_step_1; then
+    make IJP
+    make IPJ
+    make JIP
+    make JPI
+    make PIJ
+    make PJI
+  fi
   # compile source files for step-2
-  make JI_P_Ger
+  if $compile_step_2; then
+    make JI_P_Ger
+  fi
 fi
 
 if $plot; then
   # compile plots for step-0
-  python3 benchmark/plot_sum.py results/sum_IJ.txt results/sum_JI.txt --labels "IJ" "JI" --logy -o results/step-0/sum.png
-
+  if $plot_step_0; then
+    python3 benchmark/plot_sum.py results/sum_IJ.txt results/sum_JI.txt --labels "IJ" "JI" --logy -o results/step-0/sum.png
+  fi
   # compile plots for step-1
-  python3 benchmark/plot_gemm.py results/IJP.txt results/IPJ.txt results/JIP.txt results/JPI.txt results/PIJ.txt results/PJI.txt --labels IJP IPJ JIP JPI PIJ PJI -o results/step-1/orderings.png
-
+  if $plot_step_1; then
+    python3 benchmark/plot_gemm.py results/IJP.txt results/IPJ.txt results/JIP.txt results/JPI.txt results/PIJ.txt results/PJI.txt --labels IJP IPJ JIP JPI PIJ PJI -o results/step-1/orderings.png
+  fi
   # compile plots for step-2
-  python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
+  if $plot_step_2; then
+    python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
+  fi
 fi
 
 if $move; then
   # move plots for step-0
-  cp results/step-0/sum.png ~/writeups/post-2/static/
-
+  if $move_step_0; then
+    cp results/step-0/sum.png ~/writeups/post-2/static/
+  fi
   # move plots for step-1
-  cp results/step-1/orderings.png ~/writeups/post-2/static/
-
+  if $move_step_1; then
+    cp results/step-1/orderings.png ~/writeups/post-2/static/
+  fi
   # move plots for step-2
-  cp results/step-2/ger.png ~/writeups/post-3/static/
+  if $move_step_2; then
+    cp results/step-2/ger.png ~/writeups/post-3/static/
+  fi
 fi

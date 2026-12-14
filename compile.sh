@@ -34,6 +34,7 @@ if $compile; then
   # compile source files for step-2
   if $compile_step_2; then
     make JI_P_Ger
+    make JI_4x4Kernel
   fi
 fi
 
@@ -49,6 +50,7 @@ if $plot; then
   # compile plots for step-2
   if $plot_step_2; then
     python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
+    python3 benchmark/plot_gemm.py results/JPI.txt results/JI_P_Ger.txt results/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel -o results/step-2/kernel.png
   fi
 fi
 
@@ -64,5 +66,6 @@ if $move; then
   # move plots for step-2
   if $move_step_2; then
     cp results/step-2/ger.png ~/writeups/post-3/static/
+    cp results/step-2/kernel.png ~/writeups/post-3/static/
   fi
 fi

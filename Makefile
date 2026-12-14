@@ -123,8 +123,21 @@ PJI: build/PJI.x
 
 # ---------------------
 
+OBJS_JI_P_Ger := $(DRIVER) step-2/Gemm_JI_P_Ger.o step-2/Ger_J_Axpy.o step-2/Axpy.o
+
+build/JI_P_Ger.x: $(OBJS_JI_P_Ger) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JI_P_Ger) $(UTIL_OBJS) $(BLAS_LIB) -o build/JI_P_Ger.x $(LDFLAGS)
+
+JI_P_Ger: build/JI_P_Ger.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST_SMALL) $(NINC)" | $(RUN) ./build/JI_P_Ger.x > results/JI_P_Ger.txt
+	tail results/JI_P_Ger.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
 
-.PHONY: IJP IPJ JIP JPI PIJ PJI clean
+.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger clean

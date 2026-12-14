@@ -1,0 +1,37 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define alpha(i, j) A[(j) * ldA + (i)]
+#define beta(i, j) B[(j) * ldB + (i)]
+#define gamma(i, j) C[(j) * ldC + (i)]
+
+void Gemm_MRxNRKernel(int, double*, int, double*, int, double*, int);
+
+void MyGemm(
+    int m,
+    int n,
+    int k,
+    double* A,
+    int ldA,
+    double* B,
+    int ldB,
+    double* C,
+    int ldC
+) {
+  if (m % MR != 0 || n % NR != 0) {
+    printf("m and n must be multiples of MR and NR, respectively \n");
+    exit(0);
+  }
+
+  for (int j = 0; j < n; j += NR) /* n is assumed to be a multiple of NR */
+    for (int i = 0; i < m; i += MR) /* m is assumed to be a multiple of MR */
+      Gemm_MRxNRKernel(
+          k,
+          &alpha(i, 0),
+          ldA,
+          &beta(0, j),
+          ldB,
+          &gamma(i, j),
+          ldC
+      );
+}

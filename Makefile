@@ -136,8 +136,24 @@ JI_P_Ger: build/JI_P_Ger.x
 
 # ---------------------
 
+step-2/Gemm_JI_4x4Kernel.o: step-2/Gemm_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=4' -D'NR=4' -o step-2/Gemm_JI_4x4Kernel.o -c step-2/Gemm_JI_MRxNRKernel.c
+
+OBJS_JI_4x4Kernel := $(DRIVER) step-2/Gemm_JI_4x4Kernel.o step-2/Gemm_4x4Kernel.o
+
+build/JI_4x4Kernel.x: $(OBJS_JI_4x4Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JI_4x4Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/JI_4x4Kernel.x $(LDFLAGS)
+
+JI_4x4Kernel: build/JI_4x4Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/JI_4x4Kernel.x > results/JI_4x4Kernel.txt
+	tail results/JI_4x4Kernel.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
 
-.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger clean
+.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger JI_4x4Kernel clean

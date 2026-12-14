@@ -23,8 +23,8 @@ void MyGemm(
     exit(0);
   }
 
-  for (int j = 0; j < n; j += NR) /* n is assumed to be a multiple of NR */
-    for (int i = 0; i < m; i += MR) /* m is assumed to be a multiple of MR */
+  for (int j = 0; j < n; j += NR)
+    for (int i = 0; i < m; i += MR)
       Gemm_MRxNRKernel(
           k,
           &alpha(i, 0),

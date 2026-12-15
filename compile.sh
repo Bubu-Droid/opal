@@ -33,10 +33,22 @@ if $compile; then
   fi
   # compile source files for step-2
   if $compile_step_2; then
-    make JI_P_Ger
+    make JI_P_Ger NLAST_SMALL=1500
+    make JPI NLAST_SMALL=1500
+    make JI_4x1Kernel
+    make JI_4x2Kernel
     make JI_4x4Kernel
-    make JI_12x4Kernel
+    make JI_4x8Kernel
+    make JI_4x12Kernel
+    make JI_8x1Kernel
+    make JI_8x2Kernel
+    make JI_8x4Kernel
     make JI_8x6Kernel
+    make JI_8x8Kernel
+    make JI_12x1Kernel
+    make JI_12x2Kernel
+    make JI_12x4Kernel
+    make JI_12x6Kernel
   fi
 fi
 
@@ -53,6 +65,9 @@ if $plot; then
   if $plot_step_2; then
     python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
     python3 benchmark/plot_gemm.py results/JPI.txt results/JI_P_Ger.txt results/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel --peak 51.2 -o results/step-2/kernel.png
+    python3 benchmark/plot_gemm.py results/JI_4x1Kernel.txt results/JI_4x2Kernel.txt results/JI_4x4Kernel.txt results/JI_4x8Kernel.txt results/JI_4x12Kernel.txt --labels 4x1 4x2 4x4 4x8 4x12 --peak 51.2 -o results/step-2/segment_mr4.png
+    python3 benchmark/plot_gemm.py results/JI_8x1Kernel.txt results/JI_8x2Kernel.txt results/JI_8x4Kernel.txt results/JI_8x6Kernel.txt results/JI_8x8Kernel.txt --labels 8x1 8x2 8x4 8x6 8x8 --peak 51.2 -o results/step-2/segment_mr8.png
+    python3 benchmark/plot_gemm.py results/JI_12x1Kernel.txt results/JI_12x2Kernel.txt results/JI_12x4Kernel.txt results/JI_12x6Kernel.txt --labels 12x1 12x2 12x4 12x6 --peak 51.2 -o results/step-2/segment_mr12.png
     python3 benchmark/plot_gemm.py results/JI_4x4Kernel.txt results/JI_12x4Kernel.txt results/JI_8x6Kernel.txt --labels "4x4" "12x4" "8x6" --peak 51.2 -o results/step-2/kernels.png
   fi
 fi
@@ -71,5 +86,8 @@ if $move; then
     cp results/step-2/ger.png ~/writeups/post-3/static/
     cp results/step-2/kernel.png ~/writeups/post-3/static/
     cp results/step-2/kernels.png ~/writeups/post-3/static/
+    cp results/step-2/segment_mr4.png ~/writeups/post-3/static/
+    cp results/step-2/segment_mr8.png ~/writeups/post-3/static/
+    cp results/step-2/segment_mr12.png ~/writeups/post-3/static/
   fi
 fi

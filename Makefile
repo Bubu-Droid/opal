@@ -360,8 +360,109 @@ JI_12x6Kernel: build/JI_12x6Kernel.x
 
 # ---------------------
 
+step-3/Gemm_IJP_JI_8x6Kernel.o: step-3/Gemm_IJP_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_IJP_JI_8x6Kernel.o -c step-3/Gemm_IJP_JI_MRxNRKernel.c
+
+OBJS_IJP_JI_8x6Kernel := $(DRIVER) step-3/Gemm_IJP_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/IJP_JI_8x6Kernel.x: $(OBJS_IJP_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_IJP_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/IJP_JI_8x6Kernel.x $(LDFLAGS)
+
+IJP_JI_8x6Kernel: build/IJP_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/IJP_JI_8x6Kernel.x > results/IJP_JI_8x6Kernel.txt
+	tail results/IJP_JI_8x6Kernel.txt
+
+# ---------------------
+
+step-3/Gemm_IPJ_JI_8x6Kernel.o: step-3/Gemm_IPJ_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_IPJ_JI_8x6Kernel.o -c step-3/Gemm_IPJ_JI_MRxNRKernel.c
+
+OBJS_IPJ_JI_8x6Kernel := $(DRIVER) step-3/Gemm_IPJ_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/IPJ_JI_8x6Kernel.x: $(OBJS_IPJ_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_IPJ_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/IPJ_JI_8x6Kernel.x $(LDFLAGS)
+
+IPJ_JI_8x6Kernel: build/IPJ_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/IPJ_JI_8x6Kernel.x > results/IPJ_JI_8x6Kernel.txt
+	tail results/IPJ_JI_8x6Kernel.txt
+
+# ---------------------
+
+step-3/Gemm_JIP_JI_8x6Kernel.o: step-3/Gemm_JIP_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_JIP_JI_8x6Kernel.o -c step-3/Gemm_JIP_JI_MRxNRKernel.c
+
+OBJS_JIP_JI_8x6Kernel := $(DRIVER) step-3/Gemm_JIP_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/JIP_JI_8x6Kernel.x: $(OBJS_JIP_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JIP_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/JIP_JI_8x6Kernel.x $(LDFLAGS)
+
+JIP_JI_8x6Kernel: build/JIP_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/JIP_JI_8x6Kernel.x > results/JIP_JI_8x6Kernel.txt
+	tail results/JIP_JI_8x6Kernel.txt
+
+# ---------------------
+
+step-3/Gemm_JPI_JI_8x6Kernel.o: step-3/Gemm_JPI_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_JPI_JI_8x6Kernel.o -c step-3/Gemm_JPI_JI_MRxNRKernel.c
+
+OBJS_JPI_JI_8x6Kernel := $(DRIVER) step-3/Gemm_JPI_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/JPI_JI_8x6Kernel.x: $(OBJS_JPI_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_JPI_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/JPI_JI_8x6Kernel.x $(LDFLAGS)
+
+JPI_JI_8x6Kernel: build/JPI_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/JPI_JI_8x6Kernel.x > results/JPI_JI_8x6Kernel.txt
+	tail results/JPI_JI_8x6Kernel.txt
+
+# ---------------------
+
+step-3/Gemm_PIJ_JI_8x6Kernel.o: step-3/Gemm_PIJ_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_PIJ_JI_8x6Kernel.o -c step-3/Gemm_PIJ_JI_MRxNRKernel.c
+
+OBJS_PIJ_JI_8x6Kernel := $(DRIVER) step-3/Gemm_PIJ_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/PIJ_JI_8x6Kernel.x: $(OBJS_PIJ_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_PIJ_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/PIJ_JI_8x6Kernel.x $(LDFLAGS)
+
+PIJ_JI_8x6Kernel: build/PIJ_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/PIJ_JI_8x6Kernel.x > results/PIJ_JI_8x6Kernel.txt
+	tail results/PIJ_JI_8x6Kernel.txt
+
+# ---------------------
+
+step-3/Gemm_PJI_JI_8x6Kernel.o: step-3/Gemm_PJI_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_PJI_JI_8x6Kernel.o -c step-3/Gemm_PJI_JI_MRxNRKernel.c
+
+OBJS_PJI_JI_8x6Kernel := $(DRIVER) step-3/Gemm_PJI_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/PJI_JI_8x6Kernel.x: $(OBJS_PJI_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_PJI_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/PJI_JI_8x6Kernel.x $(LDFLAGS)
+
+PJI_JI_8x6Kernel: build/PJI_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/PJI_JI_8x6Kernel.x > results/PJI_JI_8x6Kernel.txt
+	tail results/PJI_JI_8x6Kernel.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
 
-.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger JI_4x1Kernel JI_4x2Kernel JI_4x4Kernel JI_4x8Kernel JI_4x12Kernel JI_8x1Kernel JI_8x2Kernel JI_8x4Kernel JI_8x6Kernel JI_8x8Kernel JI_12x1Kernel JI_12x2Kernel JI_12x4Kernel JI_12x6Kernel clean
+.PHONY: IJP IPJ JIP JPI PIJ PJI JI_P_Ger\
+JI_4x1Kernel JI_4x2Kernel JI_4x4Kernel JI_4x8Kernel JI_4x12Kernel\
+JI_8x1Kernel JI_8x2Kernel JI_8x4Kernel JI_8x6Kernel JI_8x8Kernel\
+JI_12x1Kernel JI_12x2Kernel JI_12x4Kernel JI_12x6Kernel\
+IJP_JI_8x6Kernel IPJ_JI_8x6Kernel JIP_JI_8x6Kernel JPI_JI_8x6Kernel PIJ_JI_8x6Kernel PJI_JI_8x6Kernel\
+clean

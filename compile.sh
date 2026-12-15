@@ -7,14 +7,17 @@ move=true
 compile_step_0=true
 compile_step_1=true
 compile_step_2=true
+compile_step_3=true
 
 plot_step_0=true
 plot_step_1=true
 plot_step_2=true
+plot_step_3=true
 
 move_step_0=true
 move_step_1=true
 move_step_2=true
+move_step_3=true
 
 if $compile; then
   # compile source files for step-0
@@ -50,6 +53,15 @@ if $compile; then
     make JI_12x4Kernel
     make JI_12x6Kernel
   fi
+  # compile source files for step-3
+  if $compile_step_3; then
+    make IJP_JI_8x6Kernel
+    make IPJ_JI_8x6Kernel
+    make JIP_JI_8x6Kernel
+    make JPI_JI_8x6Kernel
+    make PIJ_JI_8x6Kernel
+    make PJI_JI_8x6Kernel
+  fi
 fi
 
 if $plot; then
@@ -70,6 +82,10 @@ if $plot; then
     python3 benchmark/plot_gemm.py results/JI_12x1Kernel.txt results/JI_12x2Kernel.txt results/JI_12x4Kernel.txt results/JI_12x6Kernel.txt --labels 12x1 12x2 12x4 12x6 --peak 51.2 -o results/step-2/segment_mr12.png
     python3 benchmark/plot_gemm.py results/JI_4x4Kernel.txt results/JI_12x4Kernel.txt results/JI_8x6Kernel.txt --labels "4x4" "12x4" "8x6" --peak 51.2 -o results/step-2/kernels.png
   fi
+  # compile plots for step-3
+  if $plot_step_3; then
+    python3 benchmark/plot_gemm.py results/JI_8x6Kernel.txt results/IJP_JI_8x6Kernel.txt results/IPJ_JI_8x6Kernel.txt results/JIP_JI_8x6Kernel.txt results/JPI_JI_8x6Kernel.txt results/PIJ_JI_8x6Kernel.txt results/PJI_JI_8x6Kernel.txt --labels "JI_8x6 (no blocking)" IJP IPJ JIP JPI PIJ PJI --peak 51.2 -o results/step-3/blocking_gain.png
+  fi
 fi
 
 if $move; then
@@ -89,5 +105,9 @@ if $move; then
     cp results/step-2/segment_mr4.png ~/writeups/post-3/static/
     cp results/step-2/segment_mr8.png ~/writeups/post-3/static/
     cp results/step-2/segment_mr12.png ~/writeups/post-3/static/
+  fi
+  # move plots for step-3
+  if $move_step_3; then
+    cp results/step-3/blocking_gain.png ~/writeups/post-4/static/
   fi
 fi

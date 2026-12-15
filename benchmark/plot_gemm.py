@@ -6,9 +6,17 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-COLORS = ["#E69F00", "#56B4E9", "#009E73", "#0072B2", "#D55E00", "#CC79A7"]
-MARKERS = ["o", "s", "^", "v", "D", "P"]
-LINESTYLES = ["-", "--", "-.", ":", "-", "--"]
+COLORS = [
+    "#E69F00",
+    "#56B4E9",
+    "#009E73",
+    "#0072B2",
+    "#D55E00",
+    "#CC79A7",
+    "#7F7F7F",
+]
+MARKERS = ["o", "s", "^", "v", "D", "P", "X"]
+LINESTYLES = ["-", "--", "-.", ":", "-", "--", (0, (5, 1))]
 
 
 def load(path):

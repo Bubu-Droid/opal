@@ -105,6 +105,14 @@ JPI_step2: step-1/Gemm_JPI.c $(DRIVER) $(UTIL_SRC) Makefile
 
 # ---------------------
 
+PJI_step2: step-1/Gemm_PJI.c $(DRIVER) $(UTIL_SRC) Makefile
+	@mkdir -p build results/step-2
+	$(CC) $(CFLAGS) $(DRIVER) step-1/Gemm_PJI.c $(UTIL_SRC) $(BLAS_LIB) -o build/PJI_step2.x $(LDFLAGS)
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/PJI_step2.x > results/step-2/PJI.txt
+	tail results/step-2/PJI.txt
+
+# ---------------------
+
 JI_4x1Kernel: step-2/Gemm_JI_MRxNRKernel.c step-2/Gemm_4x1Kernel.c $(DRIVER) $(UTIL_SRC) Makefile
 	@mkdir -p build results/step-2
 	$(CC) $(CFLAGS) -D'MR=4' -D'NR=1' $(DRIVER) step-2/Gemm_JI_MRxNRKernel.c step-2/Gemm_4x1Kernel.c $(UTIL_SRC) $(BLAS_LIB) -o build/JI_4x1Kernel.x $(LDFLAGS)
@@ -287,7 +295,7 @@ clean:
 
 .PHONY: help \
 sum_IJ sum_JI \
-IJP IPJ JIP JPI PIJ PJI JI_P_Ger JPI_step2 \
+IJP IPJ JIP JPI PIJ PJI JI_P_Ger JPI_step2 PJI_step2 \
 JI_4x1Kernel JI_4x2Kernel JI_4x4Kernel JI_4x8Kernel JI_4x12Kernel \
 JI_8x1Kernel JI_8x2Kernel JI_8x4Kernel JI_8x6Kernel JI_8x8Kernel \
 JI_12x1Kernel JI_12x2Kernel JI_12x4Kernel JI_12x6Kernel \

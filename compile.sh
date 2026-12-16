@@ -38,6 +38,7 @@ if $compile; then
   if $compile_step_2; then
     make JI_P_Ger NLAST_SMALL=1500
     make JPI_step2
+    make PJI_step2
     make JI_4x1Kernel
     make JI_4x2Kernel
     make JI_4x4Kernel
@@ -77,7 +78,7 @@ if $plot; then
   fi
   # compile plots for step-2
   if $plot_step_2; then
-    python3 benchmark/plot_gemm.py results/step-2/JPI.txt results/step-1/PJI.txt results/step-2/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
+    python3 benchmark/plot_gemm.py results/step-2/JPI.txt results/step-2/PJI.txt results/step-2/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
     python3 benchmark/plot_gemm.py results/step-2/JPI.txt results/step-2/JI_P_Ger.txt results/step-2/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel --peak 51.2 -o results/step-2/kernel.png
     python3 benchmark/plot_gemm.py results/step-2/JI_4x1Kernel.txt results/step-2/JI_4x2Kernel.txt results/step-2/JI_4x4Kernel.txt results/step-2/JI_4x8Kernel.txt results/step-2/JI_4x12Kernel.txt --labels 4x1 4x2 4x4 4x8 4x12 --peak 51.2 -o results/step-2/segment_mr4.png
     python3 benchmark/plot_gemm.py results/step-2/JI_8x1Kernel.txt results/step-2/JI_8x2Kernel.txt results/step-2/JI_8x4Kernel.txt results/step-2/JI_8x6Kernel.txt results/step-2/JI_8x8Kernel.txt --labels 8x1 8x2 8x4 8x6 8x8 --peak 51.2 -o results/step-2/segment_mr8.png

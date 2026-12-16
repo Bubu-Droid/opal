@@ -61,6 +61,7 @@ if $compile; then
     make JPI_JI_8x6Kernel
     make PIJ_JI_8x6Kernel
     make PJI_JI_8x6Kernel
+    make PI_JI_8x6Kernel
   fi
 fi
 
@@ -85,6 +86,7 @@ if $plot; then
   # compile plots for step-3
   if $plot_step_3; then
     python3 benchmark/plot_gemm.py results/JI_8x6Kernel.txt results/IJP_JI_8x6Kernel.txt results/IPJ_JI_8x6Kernel.txt results/JIP_JI_8x6Kernel.txt results/JPI_JI_8x6Kernel.txt results/PIJ_JI_8x6Kernel.txt results/PJI_JI_8x6Kernel.txt --labels "JI_8x6 (no blocking)" IJP IPJ JIP JPI PIJ PJI --peak 51.2 -o results/step-3/blocking_gain.png
+    python3 benchmark/plot_gemm.py results/JI_8x6Kernel.txt results/PIJ_JI_8x6Kernel.txt results/PI_JI_8x6Kernel.txt --labels "JI_8x6" "PIJ_JI_8x6" "PI_JI_8x6" --peak 51.2 -o results/step-3/pi_ji.png
   fi
 fi
 
@@ -109,5 +111,7 @@ if $move; then
   # move plots for step-3
   if $move_step_3; then
     cp results/step-3/blocking_gain.png ~/writeups/post-4/static/
+    cp results/step-3/pi_ji.png ~/writeups/post-4/static/
+
   fi
 fi

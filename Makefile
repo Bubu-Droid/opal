@@ -456,6 +456,22 @@ PJI_JI_8x6Kernel: build/PJI_JI_8x6Kernel.x
 
 # ---------------------
 
+step-3/Gemm_PI_JI_8x6Kernel.o: step-3/Gemm_PI_JI_MRxNRKernel.c
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -o step-3/Gemm_PI_JI_8x6Kernel.o -c step-3/Gemm_PI_JI_MRxNRKernel.c
+
+OBJS_PI_JI_8x6Kernel := $(DRIVER) step-3/Gemm_PI_JI_8x6Kernel.o step-2/Gemm_8x6Kernel.o
+
+build/PI_JI_8x6Kernel.x: $(OBJS_PI_JI_8x6Kernel) $(UTIL_OBJS)
+	@mkdir -p build
+	$(CC) $(OBJS_PI_JI_8x6Kernel) $(UTIL_OBJS) $(BLAS_LIB) -o build/PI_JI_8x6Kernel.x $(LDFLAGS)
+
+PI_JI_8x6Kernel: build/PI_JI_8x6Kernel.x
+	@mkdir -p results
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/PI_JI_8x6Kernel.x > results/PI_JI_8x6Kernel.txt
+	tail results/PI_JI_8x6Kernel.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
@@ -465,4 +481,5 @@ JI_4x1Kernel JI_4x2Kernel JI_4x4Kernel JI_4x8Kernel JI_4x12Kernel\
 JI_8x1Kernel JI_8x2Kernel JI_8x4Kernel JI_8x6Kernel JI_8x8Kernel\
 JI_12x1Kernel JI_12x2Kernel JI_12x4Kernel JI_12x6Kernel\
 IJP_JI_8x6Kernel IPJ_JI_8x6Kernel JIP_JI_8x6Kernel JPI_JI_8x6Kernel PIJ_JI_8x6Kernel PJI_JI_8x6Kernel\
+PI_JI_8x6Kernel\
 clean

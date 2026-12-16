@@ -47,8 +47,8 @@ void MyGemm(
     printf("m and MC must be multiples of MR\n");
     exit(0);
   }
-  if (n % NR != 0 || NC % NR != 0) {
-    printf("n and NC must be multiples of NR\n");
+  if (n % NR != 0) {
+    printf("n must be multiple of NR\n");
     exit(0);
   }
 

@@ -7,6 +7,17 @@
 
 #define min(x, y) ((x) < (y) ? x : y)
 
+#ifdef SWEEP_MC_KC
+int MC, KC;
+#else
+  #ifndef MC
+    #define MC 144
+  #endif
+  #ifndef KC
+    #define KC 144
+  #endif
+#endif
+
 void Gemm_MRxNRKernel(int, double*, int, double*, int, double*, int);
 
 void Gemm_JI_MRxNRKernel(
@@ -20,8 +31,6 @@ void Gemm_JI_MRxNRKernel(
     double*,
     int
 );
-
-int MC, KC;
 
 void MyGemm(
     int m,

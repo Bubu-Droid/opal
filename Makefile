@@ -289,6 +289,14 @@ PI_JI_8x6_MCxKC: step-3/Gemm_PI_JI_MRxNRKernel.c step-2/Gemm_8x6Kernel.c benchma
 
 # ---------------------
 
+PI_JI_8x6_tuned: step-3/Gemm_PI_JI_MRxNRKernel.c step-2/Gemm_8x6Kernel.c $(DRIVER) $(UTIL_SRC) Makefile
+	@mkdir -p build results/step-3
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -D'MC=488' -D'KC=44' $(DRIVER) step-3/Gemm_PI_JI_MRxNRKernel.c step-2/Gemm_8x6Kernel.c $(UTIL_SRC) $(BLAS_LIB) -o build/PI_JI_8x6_tuned.x $(LDFLAGS)
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/PI_JI_8x6_tuned.x > results/step-3/PI_JI_8x6_tuned.txt
+	tail results/step-3/PI_JI_8x6_tuned.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete

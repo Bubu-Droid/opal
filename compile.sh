@@ -63,7 +63,8 @@ if $compile; then
     make PIJ_JI_8x6Kernel
     make PJI_JI_8x6Kernel
     make PI_JI_8x6Kernel
-    make PI_JI_8x6_MCxKC
+    # make PI_JI_8x6_MCxKC
+    make PI_JI_8x6_tuned
   fi
 fi
 
@@ -90,6 +91,7 @@ if $plot; then
     python3 benchmark/plot_gemm.py results/step-2/JI_8x6Kernel.txt results/step-3/IJP_JI_8x6Kernel.txt results/step-3/IPJ_JI_8x6Kernel.txt results/step-3/JIP_JI_8x6Kernel.txt results/step-3/JPI_JI_8x6Kernel.txt results/step-3/PIJ_JI_8x6Kernel.txt results/step-3/PJI_JI_8x6Kernel.txt --labels "JI_8x6 (no blocking)" IJP IPJ JIP JPI PIJ PJI --peak 51.2 -o results/step-3/blocking_gain.png
     python3 benchmark/plot_gemm.py results/step-2/JI_8x6Kernel.txt results/step-3/PIJ_JI_8x6Kernel.txt results/step-3/PI_JI_8x6Kernel.txt --labels "JI_8x6" "PIJ_JI_8x6" "PI_JI_8x6" --peak 51.2 -o results/step-3/pi_ji.png
     python3 benchmark/plot_mc_kc.py results/step-3/PI_JI_8x6_MCxKC.txt --l1 32 --l2 512 -o results/step-3/mc_kc.png
+    python3 benchmark/plot_gemm.py results/step-3/PI_JI_8x6Kernel.txt results/step-3/PI_JI_8x6_tuned.txt --labels "MC=KC=144" "MC=488, KC=44" --peak 51.2 -o results/step-3/tuned.png
   fi
 fi
 

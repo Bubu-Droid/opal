@@ -37,7 +37,7 @@ if $compile; then
   # compile source files for step-2
   if $compile_step_2; then
     make JI_P_Ger NLAST_SMALL=1500
-    make JPI NLAST_SMALL=1500
+    make JPI_step2
     make JI_4x1Kernel
     make JI_4x2Kernel
     make JI_4x4Kernel
@@ -62,31 +62,33 @@ if $compile; then
     make PIJ_JI_8x6Kernel
     make PJI_JI_8x6Kernel
     make PI_JI_8x6Kernel
+    make PI_JI_8x6_MCxKC
   fi
 fi
 
 if $plot; then
   # compile plots for step-0
   if $plot_step_0; then
-    python3 benchmark/plot_sum.py results/sum_IJ.txt results/sum_JI.txt --labels "IJ" "JI" --logy -o results/step-0/sum.png
+    python3 benchmark/plot_sum.py results/step-0/sum_IJ.txt results/step-0/sum_JI.txt --labels "IJ" "JI" --logy -o results/step-0/sum.png
   fi
   # compile plots for step-1
   if $plot_step_1; then
-    python3 benchmark/plot_gemm.py results/IJP.txt results/IPJ.txt results/JIP.txt results/JPI.txt results/PIJ.txt results/PJI.txt --labels IJP IPJ JIP JPI PIJ PJI -o results/step-1/orderings.png
+    python3 benchmark/plot_gemm.py results/step-1/IJP.txt results/step-1/IPJ.txt results/step-1/JIP.txt results/step-1/JPI.txt results/step-1/PIJ.txt results/step-1/PJI.txt --labels IJP IPJ JIP JPI PIJ PJI -o results/step-1/orderings.png
   fi
   # compile plots for step-2
   if $plot_step_2; then
-    python3 benchmark/plot_gemm.py results/JPI.txt results/PJI.txt results/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
-    python3 benchmark/plot_gemm.py results/JPI.txt results/JI_P_Ger.txt results/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel --peak 51.2 -o results/step-2/kernel.png
-    python3 benchmark/plot_gemm.py results/JI_4x1Kernel.txt results/JI_4x2Kernel.txt results/JI_4x4Kernel.txt results/JI_4x8Kernel.txt results/JI_4x12Kernel.txt --labels 4x1 4x2 4x4 4x8 4x12 --peak 51.2 -o results/step-2/segment_mr4.png
-    python3 benchmark/plot_gemm.py results/JI_8x1Kernel.txt results/JI_8x2Kernel.txt results/JI_8x4Kernel.txt results/JI_8x6Kernel.txt results/JI_8x8Kernel.txt --labels 8x1 8x2 8x4 8x6 8x8 --peak 51.2 -o results/step-2/segment_mr8.png
-    python3 benchmark/plot_gemm.py results/JI_12x1Kernel.txt results/JI_12x2Kernel.txt results/JI_12x4Kernel.txt results/JI_12x6Kernel.txt --labels 12x1 12x2 12x4 12x6 --peak 51.2 -o results/step-2/segment_mr12.png
-    python3 benchmark/plot_gemm.py results/JI_4x4Kernel.txt results/JI_12x4Kernel.txt results/JI_8x6Kernel.txt --labels "4x4" "12x4" "8x6" --peak 51.2 -o results/step-2/kernels.png
+    python3 benchmark/plot_gemm.py results/step-2/JPI.txt results/step-1/PJI.txt results/step-2/JI_P_Ger.txt --labels JPI PJI JI_P_Ger -o results/step-2/ger.png
+    python3 benchmark/plot_gemm.py results/step-2/JPI.txt results/step-2/JI_P_Ger.txt results/step-2/JI_4x4Kernel.txt --labels JPI JI_P_Ger JI_4x4Kernel --peak 51.2 -o results/step-2/kernel.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_4x1Kernel.txt results/step-2/JI_4x2Kernel.txt results/step-2/JI_4x4Kernel.txt results/step-2/JI_4x8Kernel.txt results/step-2/JI_4x12Kernel.txt --labels 4x1 4x2 4x4 4x8 4x12 --peak 51.2 -o results/step-2/segment_mr4.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_8x1Kernel.txt results/step-2/JI_8x2Kernel.txt results/step-2/JI_8x4Kernel.txt results/step-2/JI_8x6Kernel.txt results/step-2/JI_8x8Kernel.txt --labels 8x1 8x2 8x4 8x6 8x8 --peak 51.2 -o results/step-2/segment_mr8.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_12x1Kernel.txt results/step-2/JI_12x2Kernel.txt results/step-2/JI_12x4Kernel.txt results/step-2/JI_12x6Kernel.txt --labels 12x1 12x2 12x4 12x6 --peak 51.2 -o results/step-2/segment_mr12.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_4x4Kernel.txt results/step-2/JI_12x4Kernel.txt results/step-2/JI_8x6Kernel.txt --labels "4x4" "12x4" "8x6" --peak 51.2 -o results/step-2/kernels.png
   fi
   # compile plots for step-3
   if $plot_step_3; then
-    python3 benchmark/plot_gemm.py results/JI_8x6Kernel.txt results/IJP_JI_8x6Kernel.txt results/IPJ_JI_8x6Kernel.txt results/JIP_JI_8x6Kernel.txt results/JPI_JI_8x6Kernel.txt results/PIJ_JI_8x6Kernel.txt results/PJI_JI_8x6Kernel.txt --labels "JI_8x6 (no blocking)" IJP IPJ JIP JPI PIJ PJI --peak 51.2 -o results/step-3/blocking_gain.png
-    python3 benchmark/plot_gemm.py results/JI_8x6Kernel.txt results/PIJ_JI_8x6Kernel.txt results/PI_JI_8x6Kernel.txt --labels "JI_8x6" "PIJ_JI_8x6" "PI_JI_8x6" --peak 51.2 -o results/step-3/pi_ji.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_8x6Kernel.txt results/step-3/IJP_JI_8x6Kernel.txt results/step-3/IPJ_JI_8x6Kernel.txt results/step-3/JIP_JI_8x6Kernel.txt results/step-3/JPI_JI_8x6Kernel.txt results/step-3/PIJ_JI_8x6Kernel.txt results/step-3/PJI_JI_8x6Kernel.txt --labels "JI_8x6 (no blocking)" IJP IPJ JIP JPI PIJ PJI --peak 51.2 -o results/step-3/blocking_gain.png
+    python3 benchmark/plot_gemm.py results/step-2/JI_8x6Kernel.txt results/step-3/PIJ_JI_8x6Kernel.txt results/step-3/PI_JI_8x6Kernel.txt --labels "JI_8x6" "PIJ_JI_8x6" "PI_JI_8x6" --peak 51.2 -o results/step-3/pi_ji.png
+    python3 benchmark/plot_mc_kc.py results/step-3/PI_JI_8x6_MCxKC.txt --l1 32 --l2 512 -o results/step-3/mc_kc.png
   fi
 fi
 
@@ -112,6 +114,7 @@ if $move; then
   if $move_step_3; then
     cp results/step-3/blocking_gain.png ~/writeups/post-4/static/
     cp results/step-3/pi_ji.png ~/writeups/post-4/static/
+    cp results/step-3/mc_kc.png ~/writeups/post-4/static/
 
   fi
 fi

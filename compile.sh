@@ -65,7 +65,7 @@ if $compile; then
     make PI_JI_8x6Kernel
     # make PI_JI_8x6_MCxKC
     make PI_JI_8x6_tuned
-    make Five_Loops_Packed_8x6Kernel
+    make Five_Loops_Packed_8x6_untuned
     make Five_Loops_Packed_8x6_MCxKC
   fi
 fi

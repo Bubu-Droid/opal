@@ -37,8 +37,19 @@ copy:  $(addprefix copy-,$(STEPS))
 
 $(STEPS): step-%: bench-step-% plot-step-% copy-step-%
 
-$(addprefix bench-,$(STEPS)): bench-%:
-	$(MAKE) -C $* all
+# ---------------------
+
+bench-step-0:
+	$(MAKE) -C step-0 all
+
+bench-step-1:
+	$(MAKE) -C step-1 all
+
+bench-step-2:
+	$(MAKE) -C step-2 all
+
+bench-step-3:
+	$(MAKE) -C step-3 all
 
 # ---------------------
 

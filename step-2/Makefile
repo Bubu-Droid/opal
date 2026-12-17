@@ -8,7 +8,7 @@ TARGETS := JI_P_Ger JPI_step2 PJI_step2 \
 # ---------------------
 
 JI_P_Ger: $(DRIVER) Gemm_JI_P_Ger.c Ger_J_Axpy.c Axpy.c $(COMMON_DEPS)
-	$(call bench,,$(SMALL_RANGE))
+	$(call bench,,$(FULL_RANGE))
 
 # ---------------------
 

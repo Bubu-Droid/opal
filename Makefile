@@ -95,8 +95,10 @@ plot-step-3:
 	  --labels "MC=KC=144" "MC=504, KC=44" $(PEAK) -o $(R3)/tuned.png
 	$(PLOT_GEMM) $(R2)/JI_8x6Kernel.txt $(R3)/PI_JI_8x6_tuned.txt \
 	  $(R3)/Five_Loops_Packed_8x6_untuned.txt \
+	  $(R3)/Five_Loops_Packed_8x6_tuned.txt \
 	  --labels "JI_8x6" "PI_JI_8x6 (unpacked, MC=504 KC=44)" \
-	  "Five loops packed (MC=504 KC=44)" $(PEAK) -o $(R3)/packing.png
+	  "Five loops packed (MC=504 KC=44)" \
+	  "Five loops packed (MC=192 KC=120)" $(PEAK) -o $(R3)/packing.png
 
 # ---------------------
 

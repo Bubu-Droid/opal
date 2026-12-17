@@ -1,4 +1,4 @@
-#define gamma(i, j) C[(j) * ldC + i]
+#define gamma(i, j) C[(j) * ldC + (i)]
 #define chi(i) x[(i) * incx]
 #define psi(i) y[(i) * incy]
 

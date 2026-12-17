@@ -1,6 +1,6 @@
-#define alpha(i, j) A[(j) * ldA + i]
-#define beta(i, j) B[(j) * ldB + i]
-#define gamma(i, j) C[(j) * ldC + i]
+#define alpha(i, j) A[(j) * ldA + (i)]
+#define beta(i, j) B[(j) * ldB + (i)]
+#define gamma(i, j) C[(j) * ldC + (i)]
 
 void MyGemm(
     int m,

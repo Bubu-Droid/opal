@@ -24,51 +24,51 @@ move_step_3=true
 if $compile; then
   # compile source files for step-0
   if $compile_step_0; then
-    make sum_JI
-    make sum_IJ
+    make -C step-0 sum_JI
+    make -C step-0 sum_IJ
   fi
   # compile source files for step-1
   if $compile_step_1; then
-    make IJP
-    make IPJ
-    make JIP
-    make JPI
-    make PIJ
-    make PJI
+    make -C step-1 IJP
+    make -C step-1 IPJ
+    make -C step-1 JIP
+    make -C step-1 JPI
+    make -C step-1 PIJ
+    make -C step-1 PJI
   fi
   # compile source files for step-2
   if $compile_step_2; then
-    make JI_P_Ger NLAST_SMALL=1500
-    make JPI_step2
-    make PJI_step2
-    make JI_4x1Kernel
-    make JI_4x2Kernel
-    make JI_4x4Kernel
-    make JI_4x8Kernel
-    make JI_4x12Kernel
-    make JI_8x1Kernel
-    make JI_8x2Kernel
-    make JI_8x4Kernel
-    make JI_8x6Kernel
-    make JI_8x8Kernel
-    make JI_12x1Kernel
-    make JI_12x2Kernel
-    make JI_12x4Kernel
-    make JI_12x6Kernel
+    make -C step-2 JI_P_Ger NLAST_SMALL=1500
+    make -C step-2 JPI_step2
+    make -C step-2 PJI_step2
+    make -C step-2 JI_4x1Kernel
+    make -C step-2 JI_4x2Kernel
+    make -C step-2 JI_4x4Kernel
+    make -C step-2 JI_4x8Kernel
+    make -C step-2 JI_4x12Kernel
+    make -C step-2 JI_8x1Kernel
+    make -C step-2 JI_8x2Kernel
+    make -C step-2 JI_8x4Kernel
+    make -C step-2 JI_8x6Kernel
+    make -C step-2 JI_8x8Kernel
+    make -C step-2 JI_12x1Kernel
+    make -C step-2 JI_12x2Kernel
+    make -C step-2 JI_12x4Kernel
+    make -C step-2 JI_12x6Kernel
   fi
   # compile source files for step-3
   if $compile_step_3; then
-    make IJP_JI_8x6Kernel
-    make IPJ_JI_8x6Kernel
-    make JIP_JI_8x6Kernel
-    make JPI_JI_8x6Kernel
-    make PIJ_JI_8x6Kernel
-    make PJI_JI_8x6Kernel
-    make PI_JI_8x6Kernel
-    # make PI_JI_8x6_MCxKC
-    make PI_JI_8x6_tuned
-    make Five_Loops_Packed_8x6_untuned
-    make Five_Loops_Packed_8x6_MCxKC
+    make -C step-3 IJP_JI_8x6Kernel
+    make -C step-3 IPJ_JI_8x6Kernel
+    make -C step-3 JIP_JI_8x6Kernel
+    make -C step-3 JPI_JI_8x6Kernel
+    make -C step-3 PIJ_JI_8x6Kernel
+    make -C step-3 PJI_JI_8x6Kernel
+    make -C step-3 PI_JI_8x6Kernel
+    # make -C step-3 PI_JI_8x6_MCxKC
+    make -C step-3 PI_JI_8x6_tuned
+    make -C step-3 Five_Loops_Packed_8x6_untuned
+    make -C step-3 Five_Loops_Packed_8x6_MCxKC
   fi
 fi
 

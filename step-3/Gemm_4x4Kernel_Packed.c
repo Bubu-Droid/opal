@@ -1,5 +1,3 @@
-#define alpha(i, j) A[(j) * ldA + (i)]
-#define beta(i, j) B[(j) * ldB + (i)]
 #define gamma(i, j) C[(j) * ldC + (i)]
 
 #include <immintrin.h>
@@ -33,8 +31,8 @@ void Gemm_MRxNRKernel_Packed(
     beta_p_j = _mm256_broadcast_sd(MP_B + 3);
     gamma_0123_3 = _mm256_fmadd_pd(alpha_0123_p, beta_p_j, gamma_0123_3);
 
-    MP_A += MR;
-    MP_B += NR;
+    MP_A += 4;
+    MP_B += 4;
   }
 
   _mm256_storeu_pd(&gamma(0, 0), gamma_0123_0);

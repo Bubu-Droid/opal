@@ -92,4 +92,6 @@ JI_12x6Kernel: $(DRIVER) Gemm_JI_MRxNRKernel.c Gemm_12x6Kernel.c $(COMMON_DEPS)
 
 # ---------------------
 
-.PHONY: help $(TARGETS)
+all: $(TARGETS)
+
+.PHONY: help all $(TARGETS)

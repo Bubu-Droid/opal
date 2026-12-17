@@ -54,4 +54,5 @@ bench = $(call run_bench,$(1),$(2),$(3),)
 sweep = $(call run_bench,$(1) -D'SWEEP_MC_KC',$(SWEEP_RANGE),,-n 3)
 
 help:
-	@echo "usage: make <target>   (targets: $(TARGETS))"
+	@echo "usage: make all       (every target below except autotuning)"
+	@echo "       make <target>  (targets: $(TARGETS))"

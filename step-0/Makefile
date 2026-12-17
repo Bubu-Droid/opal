@@ -16,4 +16,6 @@ sum_JI: $(SUM_DRIVER) Sum_JI.c $(COMMON_DEPS)
 
 # ---------------------
 
-.PHONY: help $(TARGETS)
+all: $(TARGETS)
+
+.PHONY: help all $(TARGETS)

@@ -34,4 +34,6 @@ PJI: $(DRIVER) Gemm_PJI.c $(COMMON_DEPS)
 
 # ---------------------
 
-.PHONY: help $(TARGETS)
+all: $(TARGETS)
+
+.PHONY: help all $(TARGETS)

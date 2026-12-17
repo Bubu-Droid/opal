@@ -1,9 +1,13 @@
 include ../common.mk
 
-TARGETS := IJP_JI_8x6Kernel IPJ_JI_8x6Kernel JIP_JI_8x6Kernel \
+BENCHES := IJP_JI_8x6Kernel IPJ_JI_8x6Kernel JIP_JI_8x6Kernel \
            JPI_JI_8x6Kernel PIJ_JI_8x6Kernel PJI_JI_8x6Kernel \
-           PI_JI_8x6Kernel PI_JI_8x6_MCxKC PI_JI_8x6_tuned \
-           Five_Loops_Packed_8x6_untuned Five_Loops_Packed_8x6_MCxKC
+           PI_JI_8x6Kernel PI_JI_8x6_tuned Five_Loops_Packed_8x6_untuned
+
+# autotuning sweeps over MC and KC: slow, so kept out of `all`
+SWEEPS  := PI_JI_8x6_MCxKC Five_Loops_Packed_8x6_MCxKC
+
+TARGETS := $(BENCHES) $(SWEEPS)
 
 DEFS   := -D'MR=8' -D'NR=6'
 KERNEL := $(ROOT)/step-2/Gemm_8x6Kernel.c
@@ -74,4 +78,6 @@ Five_Loops_Packed_8x6_MCxKC: $(DRIVER_MCxKC) $(PACKED) $(COMMON_DEPS)
 
 # ---------------------
 
-.PHONY: help $(TARGETS)
+all: $(BENCHES)
+
+.PHONY: help all $(TARGETS)

@@ -297,6 +297,23 @@ PI_JI_8x6_tuned: step-3/Gemm_PI_JI_MRxNRKernel.c step-2/Gemm_8x6Kernel.c $(DRIVE
 
 # ---------------------
 
+
+Five_Loops_Packed_8x6_untuned: step-3/Gemm_Five_Loops_Packed_MRxNRKernel.c step-3/PackA.c step-3/PackB.c step-3/Gemm_8x6Kernel_Packed.c $(DRIVER) $(UTIL_SRC) Makefile
+	@mkdir -p build results/step-3
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -D'MC=488' -D'KC=44' -D'NC=2016' $(DRIVER) step-3/Gemm_Five_Loops_Packed_MRxNRKernel.c step-3/PackA.c step-3/PackB.c step-3/Gemm_8x6Kernel_Packed.c $(UTIL_SRC) $(BLAS_LIB) -o build/Five_Loops_Packed_8x6_untuned.x $(LDFLAGS)
+	echo "$(NREPEATS) $(NFIRST) $(NLAST) $(NINC)" | $(RUN) ./build/Five_Loops_Packed_8x6_untuned.x > results/step-3/Five_Loops_Packed_8x6_untuned.txt
+	tail results/step-3/Five_Loops_Packed_8x6_untuned.txt
+
+# ---------------------
+
+Five_Loops_Packed_8x6_MCxKC: step-3/Gemm_Five_Loops_Packed_MRxNRKernel.c step-3/PackA.c step-3/PackB.c step-3/Gemm_8x6Kernel_Packed.c benchmark/driver_MCxKC.c $(UTIL_SRC) Makefile
+	@mkdir -p build results/step-3
+	$(CC) $(CFLAGS) -D'MR=8' -D'NR=6' -D'SWEEP_MC_KC' benchmark/driver_MCxKC.c step-3/Gemm_Five_Loops_Packed_MRxNRKernel.c step-3/PackA.c step-3/PackB.c step-3/Gemm_8x6Kernel_Packed.c $(UTIL_SRC) $(BLAS_LIB) -o build/Five_Loops_Packed_8x6_MCxKC.x $(LDFLAGS)
+	echo "$(NREPEATS) 960 960 48" | $(RUN) ./build/Five_Loops_Packed_8x6_MCxKC.x > results/step-3/Five_Loops_Packed_8x6_MCxKC.txt
+	tail -n 3 results/step-3/Five_Loops_Packed_8x6_MCxKC.txt
+
+# ---------------------
+
 clean:
 	rm -rf build
 	find . -name '*.o' -delete
@@ -310,4 +327,6 @@ JI_12x1Kernel JI_12x2Kernel JI_12x4Kernel JI_12x6Kernel \
 IJP_JI_8x6Kernel IPJ_JI_8x6Kernel JIP_JI_8x6Kernel JPI_JI_8x6Kernel PIJ_JI_8x6Kernel PJI_JI_8x6Kernel \
 PI_JI_8x6Kernel \
 PI_JI_8x6_MCxKC \
+Five_Loops_Packed_8x6Kernel \
+Five_Loops_Packed_8x6_MCxKC \
 clean

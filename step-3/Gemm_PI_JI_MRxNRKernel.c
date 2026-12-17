@@ -5,7 +5,7 @@
 #define beta(i, j) B[(j) * ldB + (i)]
 #define gamma(i, j) C[(j) * ldC + (i)]
 
-#define min(x, y) ((x) < (y) ? x : y)
+#define min(x, y) ((x) < (y) ? (x) : (y))
 
 #ifdef SWEEP_MC_KC
 int MC, KC;

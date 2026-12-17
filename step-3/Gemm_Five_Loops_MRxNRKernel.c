@@ -5,7 +5,7 @@
 #define beta(i, j) B[(j) * ldB + (i)]
 #define gamma(i, j) C[(j) * ldC + (i)]
 
-#define min(x, y) ((x) < (y) ? x : y)
+#define min(x, y) ((x) < (y) ? (x) : (y))
 
 void LoopFive(int, int, int, double*, int, double*, int, double*, int);
 void LoopFour(int, int, int, double*, int, double*, int, double*, int);

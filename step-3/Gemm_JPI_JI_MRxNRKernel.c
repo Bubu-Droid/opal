@@ -5,7 +5,7 @@
 #define beta(i, j) B[(j) * ldB + (i)]
 #define gamma(i, j) C[(j) * ldC + (i)]
 
-#define min(x, y) ((x) < (y) ? x : y)
+#define min(x, y) ((x) < (y) ? (x) : (y))
 
 void Gemm_MRxNRKernel(int, double*, int, double*, int, double*, int);
 

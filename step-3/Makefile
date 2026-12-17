@@ -64,12 +64,12 @@ PI_JI_8x6_MCxKC: $(DRIVER_MCxKC) Gemm_PI_JI_MRxNRKernel.c $(KERNEL) \
 # ---------------------
 
 PI_JI_8x6_tuned: $(DRIVER) Gemm_PI_JI_MRxNRKernel.c $(KERNEL) $(COMMON_DEPS)
-	$(call bench,$(DEFS) -D'MC=488' -D'KC=44',$(FULL_RANGE))
+	$(call bench,$(DEFS) -D'MC=504' -D'KC=44',$(FULL_RANGE))
 
 # ---------------------
 
 Five_Loops_Packed_8x6_untuned: $(DRIVER) $(PACKED) $(COMMON_DEPS)
-	$(call bench,$(DEFS) -D'MC=488' -D'KC=44' -D'NC=2016',$(FULL_RANGE))
+	$(call bench,$(DEFS) -D'MC=504' -D'KC=44' -D'NC=2016',$(FULL_RANGE))
 
 # ---------------------
 

@@ -7,6 +7,21 @@
 
 #define min(x, y) ((x) < (y) ? (x) : (y))
 
+#ifdef SWEEP_MC_KC
+int MC, KC;
+#else
+  #ifndef MC
+    #define MC 144
+  #endif
+  #ifndef KC
+    #define KC 144
+  #endif
+#endif
+
+#ifndef NC
+  #define NC 2016
+#endif
+
 void LoopFive(int, int, int, double*, int, double*, int, double*, int);
 void LoopFour(int, int, int, double*, int, double*, int, double*, int);
 void LoopThree(int, int, int, double*, int, double*, double*, int);
@@ -51,7 +66,7 @@ void LoopFive(
     int ldC
 ) {
   for (int j = 0; j < n; j += NC) {
-    int jb = min(NC, n - j);
+    int jb = min(NC, n - j); /* Last loop may not involve a full block */
     LoopFour(m, jb, k, A, ldA, &beta(0, j), ldB, &gamma(0, j), ldC);
   }
 }
@@ -70,7 +85,7 @@ void LoopFour(
   double* Btilde = (double*)malloc(KC * NC * sizeof(double));
 
   for (int p = 0; p < k; p += KC) {
-    int pb = min(KC, k - p);
+    int pb = min(KC, k - p); /* Last loop may not involve a full block */
     PackPanelB_KCxNC(pb, n, &beta(p, 0), ldB, Btilde);
     LoopThree(m, n, pb, &alpha(0, p), ldA, Btilde, C, ldC);
   }
@@ -91,7 +106,7 @@ void LoopThree(
   double* Atilde = (double*)malloc(MC * KC * sizeof(double));
 
   for (int i = 0; i < m; i += MC) {
-    int ib = min(MC, m - i);
+    int ib = min(MC, m - i); /* Last loop may not involve a full block */
     PackBlockA_MCxKC(ib, k, &alpha(i, 0), ldA, Atilde);
     LoopTwo(ib, n, k, Atilde, Btilde, &gamma(i, 0), ldC);
   }

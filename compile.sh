@@ -122,6 +122,7 @@ if $move; then
     cp results/step-3/blocking_gain.png ~/writeups/post-4/static/
     cp results/step-3/pi_ji.png ~/writeups/post-4/static/
     cp results/step-3/mc_kc.png ~/writeups/post-4/static/
+    cp results/step-3/tuned.png ~/writeups/post-4/static/
     cp results/step-3/packing.png ~/writeups/post-4/static/
     cp results/step-3/mc_kc_packed.png ~/writeups/post-4/static/
   fi

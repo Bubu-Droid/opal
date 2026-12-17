@@ -5,7 +5,7 @@
   *(bp + (j) * ldb \
     + (i)) // map B( i,j )    to array bp    in column-major order
 
-#define dabs(x) ((x) < 0 ? -(x) : x)
+#define dabs(x) ((x) < 0 ? -(x) : (x))
 
 double MaxAbsDiff(int m, int n, double* ap, int lda, double* bp, int ldb)
 /*

@@ -6,7 +6,7 @@
 
 #include "omp.h"
 
-#define dabs(x) ((x) < 0 ? -(x) : x)
+#define dabs(x) ((x) < 0 ? -(x) : (x))
 
 double FLA_Clock(); // This is a routine for extracting elapsed
 // time borrowed from the libflame library

@@ -1,9 +1,17 @@
 STEPS := step-0 step-1 step-2 step-3
 
+POST-2 := blas-subroutines-and-loop-orderings
+POST-3 := register-blocking-and-micro-kernel
+POST-4 := cache-blocking-and-packing-loops
+
 R0 := results/step-0
 R1 := results/step-1
 R2 := results/step-2
 R3 := results/step-3
+
+DP2 := diagrams/post-2
+DP3 := diagrams/post-3
+DP4 := diagrams/post-4
 
 PLOT_SUM  := python3 benchmark/plot_sum.py
 PLOT_GEMM := python3 benchmark/plot_gemm.py
@@ -26,6 +34,7 @@ help:
 	@echo "                           (MC x KC sweep + its plot + copy)"
 	@echo "       make bench-autotune-<kind> | plot-autotune-<kind> |"
 	@echo "            copy-autotune-<kind>"
+	@echo "       make copy-diagrams   (diagrams/post-<N> -> writeups)"
 	@echo "       make -C step-<N> <target>   (a single benchmark)"
 	@echo "       make clean"
 
@@ -107,20 +116,33 @@ plot-step-3:
 
 # ---------------------
 
+copy-diagrams:
+	cp $(DP2)/IJ-JI.png $(WRITEUPS)/$(POST-2)/static/
+	cp $(DP3)/simple-memory-model.png $(DP3)/scalar-vector-registers.png \
+	  $(DP3)/gemm-ger-blocks.png $(DP3)/gemm-tile-ger.png \
+	  $(DP3)/gemm-stream-micro-panels.png $(DP3)/gemm-micro-impl.png \
+	  $(WRITEUPS)/$(POST-3)/static/
+	cp $(DP4)/complete-memory-model.png $(DP4)/ji4x4-[1-4].png \
+	  $(DP4)/five-loops-unpacked-overview.png \
+	  $(DP4)/five-loops-unpacked-[1-5].png $(DP4)/unpacked-cache-block.png \
+	  $(DP4)/packing-a.jpg $(DP4)/packing-aip.png \
+	  $(DP4)/packing-b.jpg $(DP4)/packing-bpj.png \
+	  $(DP4)/five-loops-packed-[1-5].png $(WRITEUPS)/$(POST-4)/static/
+
 copy-step-0:
-	cp $(R0)/sum.png $(WRITEUPS)/post-2/static/
+	cp $(R0)/sum.png $(WRITEUPS)/$(POST-2)/static/
 
 copy-step-1:
-	cp $(R1)/orderings.png $(WRITEUPS)/post-2/static/
+	cp $(R1)/orderings.png $(WRITEUPS)/$(POST-2)/static/
 
 copy-step-2:
 	cp $(R2)/ger.png $(R2)/kernel.png $(R2)/kernels.png \
 	  $(R2)/segment_mr4.png $(R2)/segment_mr8.png $(R2)/segment_mr12.png \
-	  $(WRITEUPS)/post-3/static/
+	  $(WRITEUPS)/$(POST-3)/static/
 
 copy-step-3:
 	cp $(R3)/blocking_gain.png $(R3)/pi_ji.png $(R3)/tuned.png \
-	  $(R3)/packing.png $(R3)/packing_tuned.png $(WRITEUPS)/post-4/static/
+	  $(R3)/packing.png $(R3)/packing_tuned.png $(WRITEUPS)/$(POST-4)/static/
 
 # ---------------------
 
@@ -142,10 +164,10 @@ plot-autotune-packed:
 	  -o $(R3)/mc_kc_packed.png
 
 copy-autotune-unpacked:
-	cp $(R3)/mc_kc.png $(WRITEUPS)/post-4/static/
+	cp $(R3)/mc_kc.png $(WRITEUPS)/$(POST-4)/static/
 
 copy-autotune-packed:
-	cp $(R3)/mc_kc_packed.png $(WRITEUPS)/post-4/static/
+	cp $(R3)/mc_kc_packed.png $(WRITEUPS)/$(POST-4)/static/
 
 # ---------------------
 
@@ -153,7 +175,7 @@ clean:
 	rm -rf build
 	find . -name '*.o' -delete
 
-.PHONY: help bench plot copy clean $(STEPS) \
+.PHONY: help bench plot copy copy-diagrams clean $(STEPS) \
         $(addprefix bench-,$(STEPS)) $(addprefix plot-,$(STEPS)) \
         $(addprefix copy-,$(STEPS)) \
         $(AUTOTUNE) $(addprefix bench-,$(AUTOTUNE)) \
